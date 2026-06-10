@@ -1,0 +1,484 @@
+/* ===================================================
+   副業タイプ診断ツール — スタイルシート
+   =================================================== */
+
+/* ---------- リセット & 変数 ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink-100: #FFF0F5;
+  --pink-200: #FFE0EC;
+  --pink-300: #FFB3CC;
+  --pink-400: #FF80A8;
+  --pink-500: #FF5C8A;
+  --pink-600: #E0406D;
+  --text:     #3A1A26;
+  --text-mid: #7A4255;
+  --text-sub: #B08090;
+  --white:    #FFFFFF;
+  --shadow:   rgba(224, 64, 109, 0.14);
+  --r-card:   22px;
+  --r-btn:    50px;
+}
+
+/* ---------- ベース ---------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+    'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  background: linear-gradient(150deg, #FFF0F5 0%, #FFE4EF 55%, #FFF5F0 100%);
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+/* ---------- 画面共通 ---------- */
+.screen      { display: none; padding: 28px 0 64px; min-height: 100vh; }
+.screen.active { display: block; }
+.container   { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+
+/* =============================================
+   スタート画面
+   ============================================= */
+.start-deco {
+  display: block;
+  text-align: center;
+  font-size: 56px;
+  margin-bottom: 14px;
+  animation: floatY 3s ease-in-out infinite;
+}
+
+.start-title {
+  text-align: center;
+  font-size: clamp(1.9rem, 8vw, 2.5rem);
+  font-weight: 900;
+  color: var(--pink-600);
+  line-height: 1.25;
+  margin-bottom: 6px;
+  letter-spacing: -.02em;
+}
+
+.start-sub {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-sub);
+  letter-spacing: .14em;
+  margin-bottom: 22px;
+}
+
+.start-card {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 24px 20px;
+  box-shadow: 0 6px 28px var(--shadow);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.start-text {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.95;
+}
+.start-text strong { color: var(--pink-600); }
+
+.badge-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.badge {
+  background: var(--pink-200);
+  color: var(--pink-600);
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 20px;
+}
+
+.start-note {
+  text-align: center;
+  font-size: .78rem;
+  color: var(--text-sub);
+  margin-top: 14px;
+}
+
+/* =============================================
+   ボタン
+   ============================================= */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: var(--r-btn);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .05em;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn.large { padding: 18px 24px; font-size: 1.1rem; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: var(--white);
+  box-shadow: 0 6px 22px rgba(255, 92, 138, .45);
+}
+.btn-primary:active { transform: scale(.97); box-shadow: 0 3px 12px rgba(255, 92, 138, .35); }
+
+.btn-outline {
+  background: var(--white);
+  color: var(--pink-500);
+  border: 2.5px solid var(--pink-300);
+  box-shadow: 0 4px 16px var(--shadow);
+  margin-bottom: 8px;
+}
+.btn-outline:active { background: var(--pink-100); }
+
+.btn:focus-visible {
+  outline: 3px solid var(--pink-500);
+  outline-offset: 3px;
+}
+
+/* =============================================
+   進捗バー
+   ============================================= */
+.progress-wrap { margin-bottom: 22px; }
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-num {
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--pink-600);
+}
+
+.progress-pct {
+  font-size: .82rem;
+  color: var(--text-sub);
+}
+
+.progress-track {
+  height: 11px;
+  background: var(--pink-200);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+  border-radius: 10px;
+  transition: width .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* =============================================
+   質問カード
+   ============================================= */
+.q-card {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 30px 22px 26px;
+  box-shadow: 0 8px 34px var(--shadow);
+  animation: cardIn .38s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.q-emoji {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 14px;
+}
+
+.q-text {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+/* ---------- 選択肢 ---------- */
+.q-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--pink-100);
+  border: 2px solid transparent;
+  border-radius: 15px;
+  font-size: .93rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.5;
+  min-height: 50px;
+  transition: background .14s, border-color .14s, transform .14s;
+}
+
+.choice:hover {
+  background: var(--pink-200);
+  border-color: var(--pink-300);
+}
+
+.choice.picked {
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-400));
+  border-color: var(--pink-500);
+  color: var(--white);
+  transform: translateX(5px);
+}
+
+.choice:focus-visible {
+  outline: 3px solid var(--pink-500);
+  outline-offset: 2px;
+}
+
+.choice-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, .6);
+  border-radius: 50%;
+  font-size: .73rem;
+  font-weight: 800;
+  color: var(--pink-600);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.choice.picked .choice-label {
+  background: rgba(255, 255, 255, .35);
+  color: var(--white);
+}
+
+/* =============================================
+   結果画面
+   ============================================= */
+#result-screen.active { animation: fadeIn .4s ease; }
+
+.result-announce {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--pink-600);
+  margin-bottom: 4px;
+}
+
+.result-label {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-sub);
+  margin-bottom: 18px;
+}
+
+/* ヒーローカード */
+.result-hero {
+  background: linear-gradient(135deg, #FF80A8, #FF4D7D);
+  border-radius: var(--r-card);
+  padding: 34px 20px 28px;
+  text-align: center;
+  color: var(--white);
+  box-shadow: 0 8px 32px rgba(255, 77, 125, .42);
+  margin-bottom: 16px;
+  animation: heroIn .55s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.result-hero-emoji {
+  font-size: 3.6rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1) both .12s;
+}
+
+.result-hero-name {
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.result-hero-catch {
+  font-size: .92rem;
+  font-weight: 500;
+  opacity: .93;
+  line-height: 1.6;
+}
+
+/* 結果ブロック共通 */
+.result-block {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 22px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.result-desc {
+  font-size: .92rem;
+  color: var(--text-mid);
+  line-height: 1.9;
+}
+
+.block-title {
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+/* ステップリスト */
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: .88rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+  color: var(--white);
+  border-radius: 50%;
+  font-size: .72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* タグ */
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag {
+  background: var(--pink-200);
+  color: var(--pink-600);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/* スコアチャート */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-label {
+  font-size: .76rem;
+  color: var(--text-mid);
+  width: 80px;
+  flex-shrink: 0;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.chart-track {
+  flex: 1;
+  height: 13px;
+  background: var(--pink-200);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 10px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+.chart-bar.is-top   { background: linear-gradient(90deg, var(--pink-400), var(--pink-500)); }
+.chart-bar.is-other { background: var(--pink-300); opacity: .6; }
+
+.chart-pct {
+  font-size: .75rem;
+  color: var(--text-sub);
+  width: 33px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* =============================================
+   アニメーション
+   ============================================= */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: scale(.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =============================================
+   レスポンシブ補正
+   ============================================= */
+@media (min-width: 420px) {
+  .q-text { font-size: 1.1rem; }
+  .start-title { font-size: 2.5rem; }
+}
+
+@media (max-width: 360px) {
+  .choice-label { display: none; }
+  .badge { font-size: .76rem; padding: 6px 11px; }
+}
